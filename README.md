@@ -4,6 +4,7 @@ I'm currently learning **Python** and enjoy picking up new things along the way.
 
 ## 🌱 What I'm doing
 - Learning Python, one small project at a time
+- Workkng Through Github with Claude
 - Learning Git & GitHub
 - Exploring new tools and ideas
 
