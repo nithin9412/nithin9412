@@ -1,6 +1,6 @@
 // Guruvayur temple and the East Nada. Metres; x = east, z = south. Plan positions follow OpenStreetMap building outlines;
 // forms, colours and proportions follow photographs of the temple (see README).
-const C={roof:'#c97648',roof2:'#a9552f',wood:'#5a2415',wood2:'#7a3820',board:'#7c1f1c',white:'#fbf6ea',orange:'#e2522a',orange2:'#c43f1e',gold:'#f2b632',brass:'#d99a34',stone:'#8f8980',stone2:'#6f6a64',steel:'#5f8296'};
+const C={roof:'#e07a48',roof2:'#b9532c',wood:'#6a2a18',wood2:'#96452a',board:'#94201f',white:'#fffaf0',orange:'#ea5630',orange2:'#c43e20',gold:'#ffc02e',brass:'#eaa52e',stone:'#a89c94',stone2:'#857a78',steel:'#5a93b4'};
 const finialG=lathe([[0,0],[.34,0],[.36,.12],[.2,.2],[.34,.34],[.42,.56],[.34,.8],[.14,.92],[.3,1],[.3,1.06],[.12,1.12],[.24,1.24],[.28,1.4],[.2,1.56],[.09,1.64],[.2,1.7],[.2,1.75],[.08,1.8],[.15,1.92],[.15,2.02],[.05,2.14],[.02,2.6],[0,2.62]],16);
 const pillarG=lathe([[.16,0],[.16,.1],[.09,.16],[.15,.3],[.09,.42],[.12,.5],[.12,.62],[.08,.68],[.14,.8],[.18,.9],[.18,1]],10);
 const finial=(x,y,z,s=1)=>add(finialG,'gold',C.gold,[x,y,z],[0,0,0],s);
@@ -52,44 +52,44 @@ function flagstaff(x,z,h){at(x,0,z,0,()=>{add(box(3,.5,3),'slab',C.stone,[0,.25,
 const banner=(()=>{const n=26,P=[],K=[],I=[],Q=['#1f7a4a','#2f47b0','#b56ad0','#e85a2a','#f2b632','#d8d0d8','#a3202a'];for(let i=0;i<n;i++)for(const s of[-1,1]){P.push(i*.28,0,s*(i>n-4?.12:.42));const c=lin(Q[(i>>1)%7]);K.push(c.r,c.g,c.b)}for(let i=0;i<n-1;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));g.setIndex(I);const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));m.castShadow=true;scene.add(m);m.wave=t=>{const p=g.attributes.position;for(let i=0;i<n;i++)for(let k=0;k<2;k++){const q=i/n;p.setXYZ(i*2+k,i*.24+Math.sin(t*2-i*.4)*.05,-i*.17+Math.sin(t*2.4-i*.5)*.28*q,(k?1:-1)*(i>n-4?.14:.42)+Math.sin(t*1.7-i*.35)*.5*q)}p.needsUpdate=true};return m})();
 
 /* ================= plan ================= */
-const NL={x0:-18,x1:12.5,z0:-7,z1:23},CZ=7.5; // inner block; CZ = the temple's east-west axis
-const FLAG=[16.6,CZ],LAMP=[51,CZ];
+const NL={x0:-27.3,x1:9.3,z0:-10,z1:26},CZ=7.5; // inner block; CZ = the temple's east-west axis
+const FLAG=[14.2,CZ],LAMP=[51,CZ];
 function buildTemple(){
   // east gopuram and its two neighbours, plus the north-east block
   at(33,0,CZ,PI/2,()=>{BR=['#d2a860','#b98a48'];gopuram({A:6.5,Z:4.3,gate:4,back:1,porch:1,y:[3.7,6.5,7.15,8.75,8.45,12.1],sk:2});BR=['#7a3820','#8f4a26']});
   at(32,0,-7.6,PI/2,()=>gopuram({A:5.7,Z:4.3,y:[3.5,4.7,5.6,7.4,7.1,10.7],sk:1.1,back:1}));
   at(31.5,0,22.6,PI/2,()=>gopuram({A:5.7,Z:4.4,y:[3.5,4.7,5.6,7.4,7.1,10.7],sk:1.1,back:1}));
   // Koothambalam, the temple theatre: one huge steep roof with low eaves behind the south wall
-  at(17,0,44,0,()=>{const A=10,Z=7;add(box(A*2-3,1.1,Z*2-3),'slab',C.stone,[0,.55,0]);add(box(A*2-4.4,2.9,Z*2-4.4),'lattice','#ffffff',[0,2.5,0]);for(let i=0;i<9;i++)for(const s of[-1,1])add(cyl(.16,.2,2.6,10),'slab',C.stone,[(i/4-1)*(A-1.8),2.3,s*(Z-1.8)]);frustum('wood','#3a160d',A-2.2,Z-2.2,4,A,Z,3.4);BR=['#e0bd74','#c99c54'];hipGable(A,Z,3.45,8.6,{f:.7,pitch:.95,n:4,fin:3,over:.9});BR=['#7a3820','#8f4a26']});
-  at(29.5,0,-20.6,0,()=>gopuram({A:7.2,Z:3.4,y:[3.4,4.6,5.4,7,6.7,10.4],sk:1,fin:2}));
+  at(11,0,53,0,()=>{const A=10,Z=7;add(box(A*2-3,1.1,Z*2-3),'slab',C.stone,[0,.55,0]);add(box(A*2-4.4,2.9,Z*2-4.4),'lattice','#ffffff',[0,2.5,0]);for(let i=0;i<9;i++)for(const s of[-1,1])add(cyl(.16,.2,2.6,10),'slab',C.stone,[(i/4-1)*(A-1.8),2.3,s*(Z-1.8)]);frustum('wood','#3a160d',A-2.2,Z-2.2,4,A,Z,3.4);BR=['#e0bd74','#c99c54'];hipGable(A,Z,3.45,8.6,{f:.7,pitch:.95,n:4,fin:3,over:.9});BR=['#7a3820','#8f4a26']});
+  at(30,0,-26.2,0,()=>gopuram({A:7.2,Z:3.4,y:[3.4,4.6,5.4,7,6.7,10.4],sk:1,fin:2}));
   // west gopuram
-  at(-37,0,CZ+1,-PI/2,()=>gopuram({A:5.2,Z:3.4,gate:2.4,y:[3.6,5.1,5.7,7,6.8,9.8],sk:1.5,fin:3,back:1}));
+  at(-54,0,CZ+1,-PI/2,()=>gopuram({A:5.2,Z:3.4,gate:2.4,y:[3.6,5.1,5.7,7,6.8,9.8],sk:1.5,fin:3,back:1}));
   // bell tower between the north blocks
-  at(35.4,0,-14.6,0,()=>{for(const a of[-1,1])for(const b of[-1,1])add(box(.42,8,.42),'paint',C.white,[a*.95,4,b*.95]);for(const y of[7.9]){for(const s of[-1,1]){add(box(2.3,.45,.42),'paint',C.white,[0,y,s*.95]);add(box(.42,.45,2.3),'paint',C.white,[s*.95,y,0])}}for(const a of[-1,1])add(box(.14,1.5,.14),'paint',C.white,[a*.6,7.3,.95],[0,0,-a*.7]);
+  at(35.4,0,-17.4,0,()=>{for(const a of[-1,1])for(const b of[-1,1])add(box(.42,8,.42),'paint',C.white,[a*.95,4,b*.95]);for(const y of[7.9]){for(const s of[-1,1]){add(box(2.3,.45,.42),'paint',C.white,[0,y,s*.95]);add(box(.42,.45,2.3),'paint',C.white,[s*.95,y,0])}}for(const a of[-1,1])add(box(.14,1.5,.14),'paint',C.white,[a*.6,7.3,.95],[0,0,-a*.7]);
     frustum('roof',C.roof,1.9,1.9,8.05,.06,.06,9.9);frustum('wood',C.wood,1.3,1.3,8.1,1.9,1.9,8);finial(0,9.8,0,.6);add(lathe([[0,.62],[.16,.6],[.26,.4],[.3,.1],[.44,-.12],[.46,-.2]],16),'gold','#8a6a3a',[0,6.6,0],[0,0,0],1.15);add(cyl(.04,.04,.7,6),'wood',C.wood,[0,7.5,0])});
   // orange boundary wall with white sloping coping
   const W=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),a=Math.atan2(-(z1-z0),x1-x0);at((x0+x1)/2,0,(z0+z1)/2,a,()=>{add(box(L,2.35,.7),'paint',C.orange,[0,1.17,0]);add(box(L,.5,.8),'paint','#8f2f1a',[0,.25,0]);for(const y of[2.25,2.5])add(box(L,.13,.95),'paint',C.orange2,[0,y,0]);for(const s of[1,-1])at(0,0,0,s>0?0:PI,()=>face('paint',C.white,[-L/2,2.56,.62],[L/2,2.56,.62],[L/2,3.45,.08],[-L/2,3.45,.08]));add(box(L,.1,.26),'paint','#d9d2c2',[0,3.45,0])})};
-  W(36.8,-24,36.8,1.2);W(36.8,13.8,36.8,53);W(36.8,53,-37,53);W(-37,53,-37,13.8);W(-37,3.2,-37,-24);W(-37,-24,36.8,-24);
+  W(36.8,-34,36.8,1.2);W(36.8,13.8,36.8,62);W(36.8,62,-54,62);W(-54,62,-54,13.8);W(-54,3.2,-54,-34);W(-54,-34,36.8,-34);ao(-53.6,-33.6,36.4,61.6,2.2,1);ao(-54.4,-34.4,37.2,62.4,2);ao(28.7,-13.4,36.4,-1.8);ao(28.2,16.8,36.4,28.4);ao(22.8,-29.6,36.4,-22.8);
   // nalambalam with the vilakkumadam lamp walls
-  const{x0,x1,z0,z1}=NL,cx=(x0+x1)/2,cz=(z0+z1)/2,hx=(x1-x0)/2,hz=(z1-z0)/2;
+  const{x0,x1,z0,z1}=NL,cx=(x0+x1)/2,cz=(z0+z1)/2,hx=15.25,hz=15;ao(x0-.6,z0-.6,x1+.6,z1+.6,2.4);
   at(cx,0,cz,0,()=>{add(box(hx*2+1,.5,hz*2+1),'slab',C.stone2,[0,.25,0]);frustum('slab',C.stone,hx+.25,hz+.25,.5,hx+.1,hz+.1,1.05);frustum('lattice','#ffffff',hx,hz,1.05,hx,hz,4.5);
     for(let q=0;q<4;q++)at(0,0,0,q*PI/2,()=>{const A=q%2?hz:hx,D=q%2?hx:hz,n=Math.round(A*2/2.5);for(let i=0;i<=n;i++)add(box(.2,3.6,.22),'wood',C.wood,[(i/n*2-1)*A,2.8,D+.05]);
-      const door=q===1?0:q===3?0:null;for(let r=0;r<7;r++){add(box(A*2,.05,.2),'gold',C.brass,[0,1.32+r*.45,D+.1]);const k=Math.round(A*2/.55);for(let i=0;i<k;i++){const x=((i+.5)/k*2-1)*A;if(door!==null&&Math.abs(x-door)<1.9)continue;const c=Math.cos(q*PI/2),s=Math.sin(q*PI/2),X=x,Z=D+.24;LP.push([cx+X*c+Z*s,1.4+r*.45,cz-X*s+Z*c])}}
+      const door=q===1?0:q===3?0:null;for(let r=0;r<7;r++){add(box(A*2,.05,.2),'gold',C.brass,[0,1.32+r*.45,D+.1]);const k=Math.round(A*2/.55);for(let i=0;i<k;i++){const x=((i+.5)/k*2-1)*A;if(door!==null&&Math.abs(x-door)<1.9)continue;LP.push(wp(x,1.4+r*.45,D+.24))}}
       if(door!==null){add(box(3.6,3.7,.5),'paint',C.white,[door,2.35,D]);add(box(2.4,3.1,.62),'gold',C.gold,[door,2.1,D]);add(box(.08,3,.7),'gold','#a8741e',[door,2.1,D]);for(let a=0;a<4;a++)for(let b=0;b<2;b++)add(sph(.12,8),'gold',C.gold,[door+(b?.6:-.6),.95+a*.72,D+.33]);for(const s of[-1,1])add(cyl(.2,.24,3.4,10),'gold',C.brass,[door+s*1.9,2,D+1.5]);add(box(5,.5,2.6),'slab',C.stone,[door,.25,D+1]);
         for(const s of[-1,1]){const a=[door,6.2,D+2.3],b=[door+s*2.8,3.75,D+2.3],c2=[door+s*2.8,3.75,D-1],d=[door,6.2,D-1];s>0?face('roof',C.roof,a,b,c2,d):face('roof',C.roof,b,a,d,c2)}at(door,6.2,D+2.3,0,()=>gable(2.8,2.45,3));finial(door,6.15,D+1,.6)}});
     // ring roof
     const o=1.3,w=5.2,yE=4.35,yR=7.1,R=(a,b,y)=>[[-a,y,b],[a,y,b],[a,y,-b],[-a,y,-b]],E=R(hx+o,hz+o,yE),K=R(hx-w/2,hz-w/2,yR),I=R(hx-w,hz-w,yE+.4);for(let i=0;i<4;i++){const j=(i+1)%4;face('roof',C.roof,E[i],E[j],K[j],K[i]);face('roof',C.roof,K[i],K[j],I[j],I[i])}
     for(const s of[-1,1]){add(box((hx+o)*2,.2,.12),'paint',C.board,[0,yE-.05,s*(hz+o)]);add(box(.12,.2,(hz+o)*2),'paint',C.board,[s*(hx+o),yE-.05,0]);add(cyl(.13,.13,(hx-w/2)*2,8),'paint',C.roof2,[0,yR,s*(hz-w/2)],[0,0,PI/2]);add(cyl(.13,.13,(hz-w/2)*2,8),'paint',C.roof2,[s*(hx-w/2),yR,0],[PI/2,0,0])}
-    frustum('wood','#3a160d',hx,hz,yE+.25,hx+o,hz+o,yE-.04);for(const s of[-1,1])for(const t of[-1,1])finial(s*(hx-w/2),yR,t*(hz-w/2),.55);add(box((hx-w)*2,.1,(hz-w)*2),'slab','#cfc8ba',[0,.55,0])});
+    frustum('wood','#3a160d',hx,hz,yE+.25,hx+o,hz+o,yE-.04);for(const s of[-1,1])for(const t of[-1,1])finial(s*(hx-w/2),yR,t*(hz-w/2),.55);add(box((hx-w)*2,.1,(hz-w)*2),'slab','#cfc8ba',[0,.55,0])},1.2);
   // sreekovil: two storeys, gold-plated roofs
-  at(-6.5,0,CZ,0,()=>{add(box(10,1.3,10),'slab',C.stone,[0,.65,0]);add(box(8.4,3.4,8.4),'mural','#ffffff',[0,3,0]);frustum('goldroof','#f4bd3c',5.9,5.9,4.5,3.5,3.5,6.9);frustum('wood',C.wood,4.2,4.2,4.8,5.9,5.9,4.45);
+  at(-13.5,0,7.4,0,()=>{add(box(10,1.3,10),'slab',C.stone,[0,.65,0]);add(box(8.4,3.4,8.4),'mural','#ffffff',[0,3,0]);frustum('goldroof','#f4bd3c',5.9,5.9,4.5,3.5,3.5,6.9);frustum('wood',C.wood,4.2,4.2,4.8,5.9,5.9,4.45);
     add(box(6.6,1.2,6.6),'mural','#ffffff',[0,7.3,0]);screen(3.3,3.3,7.7,3.9,3.9,8.6);frustum('goldroof','#f9c645',4.7,4.7,8.4,.1,.1,13);for(const s of[-1,1]){add(box(9.5,.18,.12),'gold',C.gold,[0,8.36,s*4.7]);add(box(.12,.18,9.5),'gold',C.gold,[s*4.7,8.36,0]);add(box(11.9,.18,.12),'gold',C.gold,[0,4.45,s*5.9]);add(box(.12,.18,11.9),'gold',C.gold,[s*5.9,4.45,0])}
-    for(let q=0;q<4;q++)at(0,0,0,q*PI/2,()=>{for(const s of[-1,1]){const a=[0,11.1,3.6],b=[s*1.2,9.9,3.6],c=[s*1.2,9.9,1.5],d=[0,11.1,1.5];s>0?face('goldroof','#f9c645',a,b,c,d):face('goldroof','#f9c645',b,a,d,c)}face('gold','#a8741e',[-1.1,9.9,3.4],[1.1,9.9,3.4],[0,11,3.4])});finial(0,12.8,0,1.15)});
+    for(let q=0;q<4;q++)at(0,0,0,q*PI/2,()=>{for(const s of[-1,1]){const a=[0,11.1,3.6],b=[s*1.2,9.9,3.6],c=[s*1.2,9.9,1.5],d=[0,11.1,1.5];s>0?face('goldroof','#f9c645',a,b,c,d):face('goldroof','#f9c645',b,a,d,c)}face('gold','#a8741e',[-1.1,9.9,3.4],[1.1,9.9,3.4],[0,11,3.4])});finial(0,12.8,0,1.15)},1.2);
   // Ganapathi shrine (south-west, inside) and Ayyappa shrine (south-east, outer court)
   const shrine=(x,z,r,h,ry,mt='roof')=>at(x,0,z,ry,()=>{add(box(r*2+.9,.9,r*2+.9),'slab',C.stone,[0,.45,0]);add(box(r*2,2.6,r*2),'paint',C.white,[0,2.1,0]);add(box(1.2,2,.1),'gold',C.brass,[0,1.9,r+.03]);frustum(mt,mt==='roof'?C.roof:'#f4bd3c',r+1.2,r+1.2,3.3,.06,.06,h);frustum('wood',C.wood,r,r,3.5,r+1.2,r+1.2,3.25);for(const s of[-1,1]){add(box(r*2+2.4,.16,.1),'paint',C.board,[0,3.25,s*(r+1.2)]);add(box(.1,.16,r*2+2.4),'paint',C.board,[s*(r+1.2),3.25,0])}finial(0,h-.1,0,.6);for(const s of[-1,1])FL.push([x+s*(r+.6)*Math.cos(ry),1.2,z-s*(r+.6)*Math.sin(ry)])});
-  shrine(-13,18,1.3,6.3,0);shrine(31.8,34.6,1.9,7,-PI/2);
+  shrine(-21.3,20,1.5,7.2,0);shrine(31.8,34.6,1.9,7,-PI/2);
   // Edathedathu Kavu: the open, roofless Bhagavathi shrine on the north side
-  at(-3,0,-21,0,()=>{add(box(7,.7,3.6),'slab',C.stone,[0,.35,0]);for(const s of[-1,1]){add(box(.3,1.8,3.4),'lattice','#fff',[s*3.3,1.6,0]);for(let i=0;i<5;i++)for(let r=0;r<3;r++)FL.push([-3+s*3.1,1.1+r*.5,-22.3+i*.65])}add(box(6.8,1.8,.3),'lattice','#fff',[0,1.6,-1.6]);add(box(1.4,1.2,1),'slab',C.stone2,[0,1.3,-.8]);add(sph(.4,12),'gold',C.gold,[0,2.1,-.7],[0,0,0],[1,1.2,.6])});
+  at(-9,0,-30,0,()=>{add(box(7,.7,3.6),'slab',C.stone,[0,.35,0]);for(const s of[-1,1]){add(box(.3,1.8,3.4),'lattice','#fff',[s*3.3,1.6,0]);for(let i=0;i<5;i++)for(let r=0;r<3;r++)FL.push(wp(s*3.1,1.1+r*.5,-1.3+i*.65))}add(box(6.8,1.8,.3),'lattice','#fff',[0,1.6,-1.6]);add(box(1.4,1.2,1),'slab',C.stone2,[0,1.3,-.8]);add(sph(.4,12),'gold',C.gold,[0,2.1,-.7],[0,0,0],[1,1.2,.6])});
   // balikkal stones around the inner temple, and the great balikkal on the axis
   for(let i=0;i<7;i++){const t=i/6;for(const z of[z0-1.7,z1+1.7])add(lathe([[.32,0],[.32,.15],[.2,.25],[.26,.45],[.1,.55],[0,.56]],8),'slab',C.stone2,[x0+(x1-x0)*t,0,z]);add(lathe([[.32,0],[.32,.15],[.2,.25],[.26,.45],[.1,.55],[0,.56]],8),'slab',C.stone2,[x0-1.7,0,z0+(z1-z0)*t])}
   flagstaff(...FLAG,22);lampTower(...LAMP,8,11);for(const s of[-1,1])at(LAMP[0],0,CZ+s*2.2,0,()=>{add(box(.2,7.4,.24),'wood','#5a3a22',[0,3.7,0],[s*.03,0,0])});
@@ -100,6 +100,6 @@ function buildTemple(){
   const s=sign('ഓം നമോ നാരായണായ',4.4,.72,'#d9d3c4','#8f1414');s.position.set(40.35,8.0,CZ);s.rotation.y=PI/2;scene.add(s);
   // brass lamps on the vilakkumadam, all lit
   const inst=(g,m,A,s)=>{const k=new T.InstancedMesh(g,m,A.length);A.forEach((p,i)=>{_m.makeScale(s,s,s);_m.setPosition(...p);k.setMatrixAt(i,_m)});k.frustumCulled=false;scene.add(k);return k};
-  inst(lathe([[0,-.06],[.13,.03],[.04,.02]],6),new T.MeshStandardMaterial({color:lin(C.gold),metalness:.7,roughness:.3}),LP,1);const fg=new T.OctahedronGeometry(.066,0);fg.scale(1,1.9,1);inst(fg,new T.MeshBasicMaterial({color:'#ffd75e'}),[...LP.map(p=>[p[0],p[1]+.1,p[2]]),...FL],1);
+  inst(lathe([[0,-.06],[.13,.03],[.04,.02]],6),new T.MeshStandardMaterial({color:lin(C.gold),emissive:lin('#4a2600'),metalness:.5,roughness:.3}),LP,1);const fg=new T.OctahedronGeometry(.066,0);fg.scale(1,1.9,1);inst(fg,new T.MeshBasicMaterial({color:'#ffd75e'}),[...LP.map(p=>[p[0],p[1]+.1,p[2]]),...FL],1);
 }
 const LP=[];let cover;

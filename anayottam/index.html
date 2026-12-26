@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Guruvayur Anayottam</title>
-<meta name="claude:search" content="A cartoon elephant race game about Anayottam, the festival race at Guruvayur temple in Kerala. Run from Manjulal through the east gopuram and seven rounds around the temple. Swipe or use arrow keys to change lane, jump and duck, and eat bananas for a trumpet charge.">
+<meta name="claude:search" content="A cartoon elephant race game about Anayottam, the festival race at Guruvayur temple in Kerala. Run from Manjulal through the east gopuram and seven rounds around the temple. Swipe or use arrow keys to change lane, jump and duck. Collect gold coins and bananas for a trumpet charge.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&display=swap">
@@ -36,7 +36,7 @@ h1 span{display:block;font-size:clamp(52px,11.5vw,128px)}h1 small{display:block;
 #map{width:88px;height:88px;background:#5aa04acc;border-radius:16px}
 .tc{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:grid;justify-items:center;gap:5px;background:var(--cream);border-radius:16px;padding:7px 14px 6px;white-space:nowrap}
 #rounds{display:flex;gap:5px}#rounds i{width:14px;height:14px;border-radius:50%;background:#e3cda2}#rounds .done{background:var(--leaf)}#rounds .now{background:var(--gold);box-shadow:0 0 0 2.5px var(--maroon)}
-#roundtext{font-weight:700;line-height:1;font-size:15px}#time{font-variant-numeric:tabular-nums;font-size:15px;line-height:1}
+#roundtext{font-weight:700;line-height:1;font-size:15px}#hud .nums{display:flex;gap:12px;align-items:center;line-height:1}#coins{display:flex;gap:5px;align-items:center;font-size:17px}#coins b{font-weight:800;min-width:1.6em;text-align:left;font-variant-numeric:tabular-nums}#coins i{width:17px;height:17px;border-radius:50%;background:#ffb400;border:3px solid #ffdc5a;box-shadow:0 0 0 1.5px #c9820c}#time{font-variant-numeric:tabular-nums;font-size:15px;line-height:1}
 .tr{position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px}
 #boost{--c:0;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;padding:0;background:conic-gradient(var(--gold) calc(var(--c)*360deg),#fff6e299 0);display:grid;place-items:center;opacity:1}
 #boost::before{content:"";grid-area:1/1;width:74px;height:74px;border-radius:50%;background:var(--cream)}#boost svg{grid-area:1/1;width:52px;height:52px;opacity:.55}#boost.ready::before{background:var(--maroon)}#boost.ready svg{opacity:1;stroke:var(--gold)}#boost svg{fill:none;stroke:var(--maroon);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -66,7 +66,7 @@ h1 span{display:block;font-size:clamp(52px,11.5vw,128px)}h1 small{display:block;
 </main>
 <div id="hud" hidden>
   <div class="tl"><div id="place" aria-label="Your place">1st</div><canvas id="map" width="176" height="176" aria-label="Map of the rounds"></canvas></div>
-  <div class="tc"><div id="roundtext">To the temple</div><div id="rounds"></div><div id="time">0:00.0</div></div>
+  <div class="tc"><div id="roundtext">To the temple</div><div id="rounds"></div><div class="nums"><span id="time">0:00.0</span><span id="coins"><i></i><b>0</b></span></div></div>
   <div class="tr"><button id="pausebtn" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button class="round snd" aria-label="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
   <div id="say" role="status"></div><div id="hint" hidden></div>
   <button id="boost" disabled aria-label="Trumpet charge"><svg viewBox="0 0 48 48"><path d="M9 13c9-5 18 0 17 10-1 8-6 9-5 14 1 4 8 4 9-1"/><path d="M34 27l6-3M35 34h7M34 41l6 3"/><circle cx="15" cy="18" r="1.200"/></svg></button>
