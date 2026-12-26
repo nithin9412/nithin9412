@@ -170,7 +170,7 @@ function addSigns(){paintSigns();
 }
 
 /* ---------- people and animals ---------- */
-let MODELS=null;LOAD.n++;waits.push(Promise.all([fetch('assets/models.json').then(r=>r.json()),fetch('assets/models.bin').then(r=>r.arrayBuffer())]).then(([j,b])=>{MODELS={j,b};tick()}));
+let MODELS=null;LOAD.n++;waits.push(Promise.all([fetch('assets/models.json').then(r=>r.json()),fetch('assets/mesh.json').then(r=>r.json()).then(s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<u.length;i++)u[i]=t.charCodeAt(i);return u.buffer})]).then(([j,b])=>{MODELS={j,b};tick()}));
 const sk=o=>std({skinning:true,...o}),hairM=f=>sk({map:tex(f+'.png'),alphaTest:.35,side:T.DoubleSide,roughness:.55}),shirtT=tex('shirt.jpg'),shirtN=tex('shirt_n.jpg',0),munduT=tex('mundu.jpg'),hideT=tex('hide.jpg'),hideN=tex('hide_n.jpg',0);
 const SKM={skinM:sk({map:tex('skinM.jpg'),roughness:.55}),skinF:sk({map:tex('skinF.jpg'),roughness:.55}),hair_short02:hairM('short02'),hair_short04:hairM('short04'),hair_braid01:hairM('braid01'),outfit_male_casualsuit06:sk({map:tex('tee.jpg'),roughness:.9}),shoes_shoes01:sk({map:tex('shoes.jpg'),roughness:.7}),mundu:sk({map:munduT,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-700}),saree:sk({map:munduT,side:T.DoubleSide}),outfit_male_casualsuit03:sk({map:shirtT,normalMap:shirtN}),outfit_female_casualsuit02:sk({map:tex('blouse.jpg')}),hide:sk({map:hideT,normalMap:hideN,normalScale:V2(.8),vertexColors:true,roughness:.88})};
 const GC={};

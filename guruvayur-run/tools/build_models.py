@@ -1,4 +1,4 @@
-"""Builds assets/models.json + models.bin: skinned people (MakeHuman CC0 body, clothes, hair) and sculpted animals.
+"""Builds assets/models.json + mesh.json (base64 vertex data; text, because artifacts serve .bin only as a download): skinned people (MakeHuman CC0 body, clothes, hair) and sculpted animals.
 Usage: build_models.py <scratch dir with a/ara3d-data> <out dir>.  Everything faces +z, y up, metres."""
 import sys,gzip,json,struct,numpy as np
 from PIL import Image
@@ -133,7 +133,7 @@ for s,x in(('L',.15),('R',-.15)):
 def ccol(v,n,D):
     c=np.ones((len(v),3))*np.array([.66,.42,.26]); c=c*(.75+.35*np.clip((v[:,1]-.3),0,1))[:,None]; lt=np.clip((.85-v[:,1])*3,0,1)*(v[:,1]>.62); c=c*(1-lt*.5)[:,None]+np.array([.9,.8,.66])*(lt*.5)[:,None]; c[D[:,7]<.02]=[.25,.17,.14]; c[np.minimum(D[:,9],D[:,10])<.008]=[.35,.31,.27]; c[v[:,1]<.08]=[.2,.17,.15]; c[D[:,14]<.01]=[.14,.1,.08]; return c
 sculpt('cow',C,cb,(-.5,-.03,-1.05),(.5,1.9,1.5),.02,'hide',ccol,.06)
-json.dump(models,open(O+'/models.json','w'),separators=(',',':')); open(O+'/models.bin','wb').write(blob); print(len(blob))
+json.dump(models,open(O+'/models.json','w'),separators=(',',':')); import base64; json.dump(base64.b64encode(bytes(blob)).decode(),open(O+'/mesh.json','w')); print(len(blob))
 # ---- their textures
 T=A+'textures/'
 def tx(src,out,n=1024,f=None,q=86):
