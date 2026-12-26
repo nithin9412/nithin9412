@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guruvayur Anayottam</title>
+<meta name="claude:search" content="A cartoon elephant race game about Anayottam, the festival race at Guruvayur temple in Kerala. Run from Manjulal through the east gopuram and seven rounds around the temple. Swipe or use arrow keys to change lane, jump and duck, and eat bananas for a trumpet charge.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--maroon:#7a1518;--cream:#fff6e2;--gold:#ffc42e;--gold2:#c9820c;--ink:#3a1410;--leaf:#1c7a45;--pad:max(14px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#8fd0f0;color:var(--ink);font:500 17px/1.4 "Baloo Chettan 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:700 18px/1 "Baloo Chettan 2",system-ui,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--maroon)}
+.main{background:var(--gold);min-height:60px;padding:4px 34px 0;border-radius:18px;font-size:25px;font-weight:800;box-shadow:0 6px 0 var(--gold2);transition:transform .08s,box-shadow .08s}
+.main:hover{background:#ffd04f}.main:active{transform:translateY(5px);box-shadow:0 1px 0 var(--gold2)}
+.side{background:var(--cream);min-height:48px;padding:3px 22px 0;border-radius:14px;box-shadow:0 4px 0 #d9bf92}.side:active{transform:translateY(3px);box-shadow:0 1px 0 #d9bf92}
+.round{width:48px;height:48px;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 3px 0 #d9bf92;padding:0}.round svg{width:24px;height:24px;fill:none;stroke:var(--maroon);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
+.panel{position:fixed;inset:0;display:flex;pointer-events:none}.panel>*{pointer-events:auto}
+/* title: the temple is the poster, the words sit in its sky and forecourt */
+#title{flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) var(--pad) max(22px,env(safe-area-inset-bottom));pointer-events:none}
+h1{font-weight:800;color:var(--maroon);line-height:.92;text-align:center;-webkit-text-stroke:10px var(--cream);paint-order:stroke fill;pointer-events:none}
+h1 span{display:block;font-size:clamp(52px,11.5vw,128px)}h1 small{display:block;font-size:clamp(21px,3.4vw,36px);font-weight:700;color:var(--leaf);-webkit-text-stroke-width:7px;line-height:1.25;margin-top:4px}
+.foot{display:grid;justify-items:center;gap:12px;text-align:center;align-self:center}
+.foot p{background:var(--cream);border-radius:14px;padding:9px 16px 7px;max-width:33em;line-height:1.35;text-wrap:balance}.foot #best:empty{display:none}.foot #best{font-weight:700;color:var(--maroon);padding:5px 14px 3px}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+#loadbar{width:min(320px,76vw);height:16px;border-radius:9px;background:var(--cream);padding:3px}#loadbar i{display:block;height:100%;width:6%;border-radius:6px;background:var(--leaf);transition:width .25s}
+/* race */
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) var(--pad) max(16px,env(safe-area-inset-bottom))}
+#hud button{pointer-events:auto}
+.tl{position:absolute;left:var(--pad);top:max(10px,env(safe-area-inset-top));display:grid;gap:4px;justify-items:start}
+#place{font-size:clamp(46px,8vw,70px);font-weight:800;line-height:.9;color:var(--maroon);-webkit-text-stroke:8px var(--cream);paint-order:stroke fill;padding-top:8px}
+#map{width:88px;height:88px;background:#5aa04acc;border-radius:16px}
+.tc{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:grid;justify-items:center;gap:5px;background:var(--cream);border-radius:16px;padding:7px 14px 6px;white-space:nowrap}
+#rounds{display:flex;gap:5px}#rounds i{width:14px;height:14px;border-radius:50%;background:#e3cda2}#rounds .done{background:var(--leaf)}#rounds .now{background:var(--gold);box-shadow:0 0 0 2.5px var(--maroon)}
+#roundtext{font-weight:700;line-height:1;font-size:15px}#time{font-variant-numeric:tabular-nums;font-size:15px;line-height:1}
+.tr{position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px}
+#boost{--c:0;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;padding:0;background:conic-gradient(var(--gold) calc(var(--c)*360deg),#fff6e299 0);display:grid;place-items:center;opacity:1}
+#boost::before{content:"";grid-area:1/1;width:74px;height:74px;border-radius:50%;background:var(--cream)}#boost svg{grid-area:1/1;width:52px;height:52px;opacity:.55}#boost.ready::before{background:var(--maroon)}#boost.ready svg{opacity:1;stroke:var(--gold)}#boost svg{fill:none;stroke:var(--maroon);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#boost.ready{animation:pop .7s infinite alternate}@keyframes pop{to{transform:scale(1.09)}}
+#say{position:absolute;left:0;right:0;top:25%;text-align:center;font-size:clamp(34px,7vw,66px);font-weight:800;line-height:1;color:#fff;-webkit-text-stroke:10px var(--maroon);paint-order:stroke fill;opacity:0;padding:0 16px}
+#say.in{opacity:1;animation:say .28s cubic-bezier(.2,1.6,.5,1)}@keyframes say{from{transform:scale(.5);opacity:0}}
+#hint{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:var(--maroon);color:var(--cream);font-weight:700;font-size:20px;padding:11px 20px 9px;border-radius:14px;width:max-content;max-width:88vw;text-align:center}
+#pause{background:#3a1410a6;align-items:center;justify-content:center;pointer-events:auto}.box{display:grid;gap:16px;justify-items:center;text-align:center}.box h2{font-size:46px;font-weight:800;line-height:1;color:var(--cream)}
+#end{align-items:flex-end;justify-content:center;padding:0 var(--pad) max(22px,env(safe-area-inset-bottom))}#end .card{background:var(--cream);border-radius:22px;padding:20px 24px 24px;display:grid;gap:10px;justify-items:center;text-align:center;width:min(460px,100%)}#end h2{font-size:clamp(29px,7vw,38px);font-weight:800;line-height:1.05;color:var(--maroon);text-wrap:balance}#endtime{font-weight:700;color:var(--leaf);font-variant-numeric:tabular-nums}#end .row{margin-top:6px}
+@media(min-width:900px){#end{justify-content:flex-start;align-items:center;padding-left:6vw}}
+@media(max-height:480px){h1 span{font-size:52px}h1 small{font-size:18px}.foot{gap:8px}.foot p{font-size:15px;padding:5px 14px 3px}.main{min-height:50px}#map{display:none}#boost{width:76px;height:76px}#boost::before{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Elephant race around Guruvayur temple"></canvas>
+<main id="title" class="panel">
+  <h1><span lang="ml">ആനയോട്ടം</span><small>Guruvayur elephant race</small></h1>
+  <div class="foot">
+    <div id="loading" class="foot" role="status"><p id="loadtext">Opening the temple gates</p><div id="loadbar"><i></i></div></div>
+    <div id="ready" class="foot" hidden>
+      <p id="best"></p>
+      <p>Seven rounds of the temple. First elephant home carries the thidambu.</p>
+      <div class="row"><button id="play" class="main">Start the race</button><button class="round snd" aria-label="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
+    </div>
+  </div>
+</main>
+<div id="hud" hidden>
+  <div class="tl"><div id="place" aria-label="Your place">1st</div><canvas id="map" width="176" height="176" aria-label="Map of the rounds"></canvas></div>
+  <div class="tc"><div id="roundtext">To the temple</div><div id="rounds"></div><div id="time">0:00.0</div></div>
+  <div class="tr"><button id="pausebtn" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button class="round snd" aria-label="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
+  <div id="say" role="status"></div><div id="hint" hidden></div>
+  <button id="boost" disabled aria-label="Trumpet charge"><svg viewBox="0 0 48 48"><path d="M9 13c9-5 18 0 17 10-1 8-6 9-5 14 1 4 8 4 9-1"/><path d="M34 27l6-3M35 34h7M34 41l6 3"/><circle cx="15" cy="18" r="1.200"/></svg></button>
+</div>
+<div id="pause" class="panel" hidden><div class="box"><h2>Paused</h2><button id="resume" class="main">Keep running</button><button id="quit" class="side">Leave the race</button></div></div>
+<div id="end" class="panel" hidden><div class="card"><h2 id="endhead"></h2><p id="endtext"></p><p id="endtime"></p><div class="row"><button id="again" class="main">Race again</button><button id="home" class="side">Home</button></div></div></div>
+<script>
+(async()=>{const bar=document.querySelector('#loadbar i'),txt=document.querySelector('#loadtext'),p=(v,t)=>{bar.style.width=v*100+'%';if(t)txt.textContent=t},F=['three.min.js','build.js','temple.js','elephant.js','world.js','sound.js','game.js'];
+try{let i=0;for(const f of F){await new Promise((r,x)=>{const s=document.createElement('script');s.src=f;s.onload=r;s.onerror=()=>x(new Error(f));document.head.append(s)});p(.05+.33*++i/F.length)}await boot(p);document.querySelector('#loading').hidden=true;document.querySelector('#ready').hidden=false}
+catch(e){console.error(e);document.querySelector('#loadbar').hidden=true;txt.textContent=/WebGL/i.test(e.message)?'This browser could not start 3D graphics. Try Chrome, Safari or Firefox with hardware acceleration on.':'The game could not load. Check your connection and refresh the page.'}})();
+</script>
+</body>
+</html>
